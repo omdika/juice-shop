@@ -84,8 +84,12 @@ async function createChallenges () {
         tags = tags ? [...tags, 'With Coding Challenge'] : ['With Coding Challenge']
       }
 
-      try {
-        datacache.challenges[key] = await ChallengeModel.create({
+      if (!/^[a-zA-Z0-9_-]+$/.test(key) || ['__proto__', 'prototype', 'constructor'].includes(key)) {
+        throw new Error('Invalid key detected.');
+      }
+
+      #halo
+      datacache.challenges[key] = await ChallengeModel.create({
           key,
           name,
           category,
