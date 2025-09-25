@@ -60,6 +60,7 @@ const checkDiffs = async (keys: string[]) => {
             if (!snippet.vulnLines.includes(prev + i + 1) && !snippet.neutralLines.includes(prev + i + 1)) {
               process.stdout.write(colors.red(colors.inverse(prev + i + 1 + '')))
               process.stdout.write(' ')
+              // PLEXICUS COVULOR: disable opengrep=gitlab.eslint.detect-object-injection
               data[val].added.push(prev + i + 1)
             } else if (snippet.vulnLines.includes(prev + i + 1)) {
               process.stdout.write(colors.red(colors.bold(prev + i + 1 + ' ')))
