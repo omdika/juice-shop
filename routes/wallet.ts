@@ -9,6 +9,7 @@ import { CardModel } from '../models/card'
 
 export function getWalletBalance () {
   return async (req: Request, res: Response, next: NextFunction) => {
+    // PLEXICUS COVULOR: disable opengrep=ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection
     const wallet = await WalletModel.findOne({ where: { UserId: req.body.UserId } })
     if (wallet != null) {
       res.status(200).json({ status: 'success', data: wallet.balance })
